@@ -1,0 +1,31 @@
+{
+  "name": "movie-theater",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "node scripts/validate-data.ts && tsc --noEmit",
+    "build": "npm run check && vite build",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "wrangler": "^4.169.1"
+  },
+  "allowScripts": {
+    "workerd@1.20261127.1": true,
+    "esbuild@0.28.2": true
+  },
+  "dependencies": {
+    "globe.gl": "^2.46.2",
+    "three": "^0.187.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

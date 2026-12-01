@@ -1,0 +1,225 @@
+{
+  "fr": {
+    "name": "フランス",
+    "capital": "パリ",
+    "lng": 2.35,
+    "lat": 48.86,
+    "historical": false,
+    "iso": [
+      "250"
+    ]
+  },
+  "ar": {
+    "name": "アルゼンチン",
+    "capital": "ブエノスアイレス",
+    "lng": -58.38,
+    "lat": -34.6,
+    "historical": false,
+    "iso": [
+      "032"
+    ]
+  },
+  "br": {
+    "name": "ブラジル",
+    "capital": "ブラジリア",
+    "lng": -47.88,
+    "lat": -15.79,
+    "historical": false,
+    "iso": [
+      "076"
+    ]
+  },
+  "gb": {
+    "name": "イギリス",
+    "capital": "ロンドン",
+    "lng": -0.13,
+    "lat": 51.51,
+    "historical": false,
+    "iso": [
+      "826"
+    ]
+  },
+  "it": {
+    "name": "イタリア",
+    "capital": "ローマ",
+    "lng": 12.5,
+    "lat": 41.9,
+    "historical": false,
+    "iso": [
+      "380"
+    ]
+  },
+  "in": {
+    "name": "インド",
+    "capital": "ニューデリー",
+    "lng": 77.21,
+    "lat": 28.61,
+    "historical": false,
+    "iso": [
+      "356"
+    ]
+  },
+  "ir": {
+    "name": "イラン",
+    "capital": "テヘラン",
+    "lng": 51.39,
+    "lat": 35.69,
+    "historical": false,
+    "iso": [
+      "364"
+    ]
+  },
+  "us": {
+    "name": "アメリカ合衆国",
+    "capital": "ワシントン",
+    "lng": -77.04,
+    "lat": 38.9,
+    "historical": false,
+    "iso": [
+      "840"
+    ]
+  },
+  "kr": {
+    "name": "韓国",
+    "capital": "ソウル",
+    "lng": 126.98,
+    "lat": 37.57,
+    "historical": false,
+    "iso": [
+      "410"
+    ]
+  },
+  "hk": {
+    "name": "香港",
+    "capital": "香港",
+    "lng": 114.16,
+    "lat": 22.28,
+    "historical": false,
+    "iso": []
+  },
+  "tw": {
+    "name": "台湾",
+    "capital": "台北",
+    "lng": 121.57,
+    "lat": 25.04,
+    "historical": false,
+    "iso": [
+      "158"
+    ]
+  },
+  "cn": {
+    "name": "中国",
+    "capital": "北京",
+    "lng": 116.4,
+    "lat": 39.9,
+    "historical": false,
+    "iso": [
+      "156"
+    ]
+  },
+  "hu": {
+    "name": "ハンガリー",
+    "capital": "ブダペスト",
+    "lng": 19.04,
+    "lat": 47.5,
+    "historical": false,
+    "iso": [
+      "348"
+    ]
+  },
+  "wg": {
+    "name": "西ドイツ",
+    "capital": "ボン",
+    "lng": 7.1,
+    "lat": 50.73,
+    "historical": true,
+    "iso": [
+      "276"
+    ]
+  },
+  "se": {
+    "name": "スウェーデン",
+    "capital": "ストックホルム",
+    "lng": 18.07,
+    "lat": 59.33,
+    "historical": false,
+    "iso": [
+      "752"
+    ]
+  },
+  "jp": {
+    "name": "日本",
+    "capital": "東京",
+    "lng": 139.69,
+    "lat": 35.69,
+    "historical": false,
+    "iso": [
+      "392"
+    ]
+  },
+  "ru": {
+    "name": "ロシア",
+    "capital": "モスクワ",
+    "lng": 37.62,
+    "lat": 55.75,
+    "historical": false,
+    "iso": [
+      "643"
+    ]
+  },
+  "su": {
+    "name": "ソビエト連邦",
+    "capital": "モスクワ",
+    "lng": 37.62,
+    "lat": 55.75,
+    "historical": true,
+    "iso": [
+      "643",
+      "804",
+      "112",
+      "233",
+      "428",
+      "440",
+      "498",
+      "268",
+      "051",
+      "031",
+      "398",
+      "860",
+      "795",
+      "417",
+      "762"
+    ]
+  },
+  "yu": {
+    "name": "ユーゴスラビア連邦共和国",
+    "capital": "ベオグラード",
+    "lng": 20.46,
+    "lat": 44.82,
+    "historical": true,
+    "iso": [
+      "688",
+      "499"
+    ]
+  },
+  "gr": {
+    "name": "ギリシャ",
+    "capital": "アテネ",
+    "lng": 23.73,
+    "lat": 37.98,
+    "historical": false,
+    "iso": [
+      "300"
+    ]
+  },
+  "tr": {
+    "name": "トルコ",
+    "capital": "アンカラ",
+    "lng": 32.85,
+    "lat": 39.93,
+    "historical": false,
+    "iso": [
+      "792"
+    ]
+  }
+}
