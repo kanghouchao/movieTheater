@@ -10,7 +10,7 @@ export function showWorldIndex(root: HTMLElement, onFocus: (code: string | undef
   const list = [...filmsByCountry].toSorted((a, b) => b[1].length - a[1].length);
   root.innerHTML = `<div class="world">
     <header class="world-head">
-      <a href="/" data-link class="back">← 本日の上映</a>
+      <a href="/" data-link class="back">← トップへ</a>
       <h1>世界地図</h1>
       <p class="stats">${films.length}作品・${Object.keys(countries).length}か国・${Math.min(...years)}–${Math.max(...years)}</p>
       <p class="hint">人影をクリックして、その国の映画へ</p>

@@ -1,5 +1,5 @@
 import { countries, filmsByCountry } from '../data.ts';
-import { esc, filmPath } from '../format.ts';
+import { esc, filmLinks, filmPath, tagList } from '../format.ts';
 import type { Film } from '../types.ts';
 
 /**
@@ -66,7 +66,8 @@ function stage(film: Film, autoplay: boolean) {
       <h2>${esc(film.title)}</h2>
       <p class="meta">${film.year}年・監督 ${esc(film.directors.join('、'))}</p>
       <p class="cast">出演 ${esc(film.cast)}</p>
-      <nav class="links">${links(film).map(([label, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener">${label} ↗</a>`).join('')}</nav>
+      ${tagList(film)}
+      ${filmLinks(film)}
     </div>`;
 }
 
@@ -85,15 +86,4 @@ function player(trailer: string, autoplay: boolean) {
   iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   iframe.allowFullscreen = true;
   return iframe;
-}
-
-function links(film: Film): [string, string][] {
-  const query = `${film.search ?? film.title} ${film.directors[0]}`;
-  const result: [string, string][] = [
-    ['ウィキペディア', `https://${film.wikiLang}.wikipedia.org/wiki/${encodeURIComponent(film.wiki)}`],
-    ['東京の上映情報', `https://www.google.co.jp/search?q=${encodeURIComponent(`${query} 東京 上映スケジュール`)}`],
-    ['アマゾン', `https://www.amazon.co.jp/s?k=${encodeURIComponent(`${query} DVD`)}`],
-  ];
-  if (film.streaming) result.push(['ネットフリックスで観る', film.streaming]);
-  return result;
 }

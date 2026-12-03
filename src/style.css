@@ -38,7 +38,7 @@ a { color: inherit; }
   .world { position: relative; z-index: 1; width: auto; margin-top: 42vh; padding: 20px 16px 48px; background: var(--bg); }
 }
 
-/* 首页「本日の上映」：整屏一部电影，背景是预告片缩略图的模糊放大 */
+/* 首页：整屏推荐一部电影，背景是预告片缩略图的模糊放大 */
 .home { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; padding: 24px clamp(16px, 5vw, 64px) 32px; overflow: hidden; }
 .home::before { content: ""; position: absolute; inset: -40px; background: var(--backdrop) center / cover; filter: blur(28px) brightness(.35) saturate(.8); }
 .home > * { position: relative; }
@@ -49,25 +49,25 @@ a { color: inherit; }
 .to-world:hover { background: var(--accent); color: #111; }
 .feature { flex: 1; display: grid; grid-template-columns: minmax(200px, 360px) minmax(0, 560px); justify-content: center; align-items: center; gap: clamp(24px, 5vw, 72px); padding: 40px 0; }
 .feature-poster { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px; background: var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .7); }
-.kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; color: var(--accent); font-family: var(--serif); letter-spacing: .2em; font-size: 14px; }
-.kicker span { padding: 3px 8px; border: 1px solid var(--accent); font-size: 12px; letter-spacing: .3em; }
+.kicker { margin: 0; color: var(--accent); font-family: var(--serif); letter-spacing: .2em; font-size: 14px; }
 .feature-info h2 { margin: 14px 0; font-family: var(--serif); font-size: clamp(32px, 5vw, 60px); font-weight: 600; line-height: 1.15; letter-spacing: .04em; }
 .feature-info .meta { color: var(--fg); font-size: 15px; }
 .feature-info .cast { margin-top: 8px; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 28px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 24px; }
+.feature-info .links { margin-top: 20px; }
 .watch { padding: 12px 22px; border-radius: 999px; background: var(--accent); color: #111; font-weight: 600; text-decoration: none; }
 .shuffle { padding: 11px 20px; border: 1px solid var(--fg); border-radius: 999px; background: none; color: var(--fg); font: inherit; cursor: pointer; }
 .shuffle:hover { border-color: var(--accent); color: var(--accent); }
 .more { color: var(--muted); font-size: 13px; text-decoration: none; }
 .more:hover { color: var(--accent); }
-.upcoming { display: flex; align-items: center; justify-content: center; gap: 10px; }
-.upcoming span { margin-right: 6px; color: var(--muted); font-size: 12px; letter-spacing: .2em; }
-.upcoming img { display: block; width: 44px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 2px; opacity: .7; transition: opacity .15s; }
-.upcoming a:hover img { opacity: 1; outline: 2px solid var(--accent); }
+.others { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.others span { margin-right: 6px; color: var(--muted); font-size: 12px; letter-spacing: .2em; }
+.others img { display: block; width: 44px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 2px; opacity: .7; transition: opacity .15s; }
+.others a:hover img { opacity: 1; outline: 2px solid var(--accent); }
 @media (max-width: 700px) {
   .feature { grid-template-columns: 1fr; padding: 24px 0; }
   .feature-poster { width: 55%; justify-self: center; }
-  .upcoming span { display: none; }
+  .others span { display: none; }
 }
 
 /* 全站胶片颗粒 */
@@ -120,6 +120,10 @@ body::after { content: ""; position: fixed; inset: -50%; z-index: 3; pointer-eve
 .info h2 { margin: 16px 0 4px; font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: .04em; }
 .meta { margin: 0; color: var(--accent); font-size: 14px; }
 .cast { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+/* 类型标签（链到维基百科的类型条目） */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.tags a { display: block; padding: 3px 10px; border-radius: 4px; background: rgba(224, 164, 88, .12); color: var(--accent); font-size: 12px; text-decoration: none; }
+.tags a:hover { background: var(--accent); color: #111; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .links a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; text-decoration: none; }
 .links a:hover { border-color: var(--accent); color: var(--accent); }

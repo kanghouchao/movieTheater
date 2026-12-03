@@ -23,6 +23,8 @@ export interface Film {
   country: CountryCode;
   directors: string[];
   cast: string;
+  /** 类型标签，取值见 data/tags.json */
+  tags: string[];
   wiki: string;
   wikiLang: string;
   /** 外部搜索用的标题，缺省用 title */
