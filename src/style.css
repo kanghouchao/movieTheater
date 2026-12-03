@@ -17,7 +17,8 @@ a { color: inherit; }
 /* 暗角：只在地球页 */
 #globe::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .55) 100%); }
 .masthead { position: fixed; top: 0; left: 0; padding: 24px 20px; pointer-events: none; z-index: 1; }
-.masthead h1 { margin: 0; font-family: var(--serif); font-size: clamp(26px, 4vw, 40px); font-weight: 600; letter-spacing: .18em; }
+.masthead h1 { display: flex; align-items: center; gap: .4em; margin: 0; font-family: var(--serif); font-size: clamp(26px, 4vw, 40px); font-weight: 600; letter-spacing: .18em; }
+.masthead .logo { width: 1.3em; height: 1.3em; filter: drop-shadow(0 0 8px rgba(224, 164, 88, .35)); }
 .masthead .stats { margin: 6px 0 0; font-family: var(--serif); color: var(--accent); font-size: 14px; letter-spacing: .12em; }
 .masthead .hint { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
 #globe[hidden] ~ .masthead, #globe[hidden] ~ .filmstrip { display: none; }

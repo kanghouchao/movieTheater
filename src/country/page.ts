@@ -35,7 +35,7 @@ export function showCountryPage(root: HTMLElement, code: string, filmId: string 
 function select(root: HTMLElement, film: Film, autoplay: boolean) {
   root.querySelector('.stage')!.innerHTML = stage(film, autoplay);
   root.querySelectorAll('a.pick').forEach(pick => pick.setAttribute('aria-current', String(pick.getAttribute('data-film') === film.id)));
-  document.title = `${film.title}｜${countries[film.country].name}｜私の映画帖`;
+  document.title = `${film.title}｜${countries[film.country].name}｜私の映画館`;
   // 窄屏时片单在舞台下方，选完把舞台滚回视野
   if (autoplay && matchMedia('(max-width: 899px)').matches) root.querySelector('.stage')!.scrollIntoView({ behavior: 'smooth' });
 }

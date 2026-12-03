@@ -33,7 +33,7 @@ async function route() {
   pageRoot.hidden = true;
   pageRoot.replaceChildren();
   delete pageRoot.dataset.country;
-  document.title = '私の映画帖';
+  document.title = '私の映画館';
   (await loadGlobe()).show();
 }
 

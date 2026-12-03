@@ -1,4 +1,4 @@
-# 私の映画帖
+# 私の映画館
 
 看过且喜欢的电影，按导演国籍放在 3D 地球上。Vite + TypeScript，发布为 Cloudflare Workers 静态站点（https://kangline.ccwu.cc）。
 
