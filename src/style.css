@@ -145,7 +145,10 @@ body::after { content: ""; position: fixed; inset: -50%; z-index: 3; pointer-eve
 .tag-page h1 { margin: 12px 0 2px; font-family: var(--serif); font-weight: 600; letter-spacing: .12em; }
 .tag-page .sub a { color: var(--muted); }
 .tag-page .sub a:hover { color: var(--accent); }
-.tag-switch { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+.tag-switch { margin-bottom: 28px; }
+.tag-switch summary { width: fit-content; margin-bottom: 10px; color: var(--muted); font-size: 13px; cursor: pointer; }
+.tag-switch summary:hover { color: var(--accent); }
+.tag-switch nav { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag-switch a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; text-decoration: none; }
 .tag-switch small { margin-left: 4px; color: var(--muted); }
 .tag-switch a:hover, .tag-switch a[aria-current] { border-color: var(--accent); color: var(--accent); }
