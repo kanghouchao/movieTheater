@@ -77,7 +77,7 @@ export function createGlobeView(root: HTMLElement, navigate: (path: string) => v
   // ---- 每帧：判断地平线、按屏幕位置合并重叠的剪影、设置大小 ----
   let shown: Figure[] = [];
   let hovered: Figure | undefined;
-  let focusedCode: string | undefined; // 胶片条上悬停的电影所属国家
+  let focusedCode: string | undefined; // 国家索引上悬停的国家
   const projected = new Vector3();
   const toScreen = (anchor: Vector3) => {
     projected.copy(anchor).project(globe.camera());
@@ -236,7 +236,7 @@ export function createGlobeView(root: HTMLElement, navigate: (path: string) => v
       globe.resumeAnimation();
       rotateLater(1500);
     },
-    /** 胶片条悬停：地球转到该国并放大它的剪影；传 undefined 取消 */
+    /** 国家索引悬停：地球转到该国并放大它的剪影；传 undefined 取消 */
     focus(code: string | undefined) {
       if (code === focusedCode) return;
       focusedCode = code;

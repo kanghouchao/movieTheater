@@ -1,8 +1,6 @@
 import { countries, filmsByCountry } from '../data.ts';
+import { esc, filmPath } from '../format.ts';
 import type { Film } from '../types.ts';
-
-const esc = (text: string) => text.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const filmPath = (film: Film) => `/country/${film.country}/${film.id}`;
 
 /**
  * 国家页：中间是预告片舞台，片单按年份交替排在左右两侧；窄屏时舞台在上、片单在下。
@@ -45,7 +43,7 @@ function layout(code: string, films: Film[]) {
   const rows = Math.max(1, Math.ceil(films.length / 2));
   return `<main class="country">
     <header class="country-head">
-      <a href="/" data-link class="back">← 地球に戻る</a>
+      <a href="/world" data-link class="back">← 世界地図に戻る</a>
       <h1>${esc(country.name)}</h1>
       <p class="sub">${country.historical ? '旧国・' : ''}${esc(country.capital)}・${films.length}作品</p>
     </header>

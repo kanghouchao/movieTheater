@@ -6,36 +6,69 @@
   --accent: #e0a458;
   --line: #222838;
   --serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", serif;
-  --strip-h: 132px;
 }
-@media (max-width: 600px) { :root { --strip-h: 140px; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, system-ui, sans-serif; }
 a { color: inherit; }
 
-#globe { position: fixed; inset: 0 0 var(--strip-h) 0; touch-action: none; }
+/* 世界地图页：地球固定在右侧，左侧是国家索引；窄屏地球在上，索引从下面滑上来盖住它 */
+#globe { position: fixed; top: 0; right: 0; bottom: 0; left: 44vw; touch-action: none; }
 /* 暗角：只在地球页 */
 #globe::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .55) 100%); }
-.masthead { position: fixed; top: 0; left: 0; padding: 24px 20px; pointer-events: none; z-index: 1; }
-.masthead h1 { display: flex; align-items: center; gap: .4em; margin: 0; font-family: var(--serif); font-size: clamp(26px, 4vw, 40px); font-weight: 600; letter-spacing: .18em; }
-.masthead .logo { width: 1.3em; height: 1.3em; filter: drop-shadow(0 0 8px rgba(224, 164, 88, .35)); }
-.masthead .stats { margin: 6px 0 0; font-family: var(--serif); color: var(--accent); font-size: 14px; letter-spacing: .12em; }
-.masthead .hint { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
-#globe[hidden] ~ .masthead, #globe[hidden] ~ .filmstrip { display: none; }
+/* 世界地图页的 #page 不能盖住地球（#page 平时是 relative，会画在固定定位的地球上面） */
+#page[data-view="world"] { position: static; min-height: 0; background: none; }
+.world { width: 44vw; padding: 28px 24px 64px clamp(16px, 4vw, 48px); }
+.world-head h1 { margin: 14px 0 0; font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); font-weight: 600; letter-spacing: .18em; }
+.world-head .stats { margin: 6px 0 0; font-family: var(--serif); color: var(--accent); font-size: 14px; letter-spacing: .12em; }
+.world-head .hint { margin: 4px 0 24px; color: var(--muted); font-size: 12px; }
+.country-index { margin: 0; padding: 0; list-style: none; }
+.country-index li { padding-bottom: 12px; border-top: 1px solid var(--line); }
+.country-name { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0 8px; text-decoration: none; }
+.country-name span { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 32px); font-weight: 600; letter-spacing: .08em; color: var(--muted); transition: color .15s; }
+.country-name small { font-family: var(--serif); color: var(--muted); font-size: 14px; }
+.country-index li:hover .country-name span, .country-name:focus-visible span { color: var(--fg); }
+.country-index li:hover .country-name small { color: var(--accent); }
+.country-posters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.country-posters::-webkit-scrollbar { display: none; }
+.country-posters a { flex: none; border-radius: 2px; outline: 2px solid transparent; transition: outline-color .15s; }
+.country-posters a:hover, .country-posters a:focus-visible { outline-color: var(--accent); }
+.country-posters img { display: block; height: 84px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 2px; background: var(--line); }
+@media (max-width: 700px) {
+  #globe { left: 0; bottom: auto; height: 42vh; }
+  .world { position: relative; z-index: 1; width: auto; margin-top: 42vh; padding: 20px 16px 48px; background: var(--bg); }
+}
 
-/* 胶片条：深色片基，上下两排齿孔（跟着胶片一起走），海报是一格格画面；滚动由 filmstrip.ts 逐帧推进 */
-.filmstrip { position: fixed; left: 0; right: 0; bottom: 0; height: var(--strip-h); z-index: 1; background: #0d0c0a; border-top: 1px solid #1d1b17; }
-.reel { height: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
-.reel::-webkit-scrollbar { display: none; }
-.track { position: relative; display: flex; gap: 6px; height: 100%; width: max-content; padding: 18px 0; }
-.track::before, .track::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; pointer-events: none;
-  background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(236, 226, 205, .28) 7px 17px, transparent 17px 24px); }
-.track::before { top: 5px; }
-.track::after { bottom: 5px; }
-.frame { flex: none; height: 100%; aspect-ratio: 2 / 3; border-radius: 2px; overflow: hidden; background: #1a1814; outline: 2px solid transparent; transition: outline-color .15s, transform .15s; }
-.frame img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); }
-.frame:hover, .frame:focus-visible { outline-color: var(--accent); transform: scale(1.04); }
-.frame:hover img { filter: none; }
+/* 首页「本日の上映」：整屏一部电影，背景是预告片缩略图的模糊放大 */
+.home { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; padding: 24px clamp(16px, 5vw, 64px) 32px; overflow: hidden; }
+.home::before { content: ""; position: absolute; inset: -40px; background: var(--backdrop) center / cover; filter: blur(28px) brightness(.35) saturate(.8); }
+.home > * { position: relative; }
+.home-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.brand { display: inline-flex; align-items: center; gap: .4em; font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: .18em; text-decoration: none; }
+.brand img { width: 1.3em; height: 1.3em; filter: drop-shadow(0 0 8px rgba(224, 164, 88, .35)); }
+.to-world { padding: 8px 16px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: 13px; text-decoration: none; }
+.to-world:hover { background: var(--accent); color: #111; }
+.feature { flex: 1; display: grid; grid-template-columns: minmax(200px, 360px) minmax(0, 560px); justify-content: center; align-items: center; gap: clamp(24px, 5vw, 72px); padding: 40px 0; }
+.feature-poster { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px; background: var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .7); }
+.kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; color: var(--accent); font-family: var(--serif); letter-spacing: .2em; font-size: 14px; }
+.kicker span { padding: 3px 8px; border: 1px solid var(--accent); font-size: 12px; letter-spacing: .3em; }
+.feature-info h2 { margin: 14px 0; font-family: var(--serif); font-size: clamp(32px, 5vw, 60px); font-weight: 600; line-height: 1.15; letter-spacing: .04em; }
+.feature-info .meta { color: var(--fg); font-size: 15px; }
+.feature-info .cast { margin-top: 8px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 28px; }
+.watch { padding: 12px 22px; border-radius: 999px; background: var(--accent); color: #111; font-weight: 600; text-decoration: none; }
+.shuffle { padding: 11px 20px; border: 1px solid var(--fg); border-radius: 999px; background: none; color: var(--fg); font: inherit; cursor: pointer; }
+.shuffle:hover { border-color: var(--accent); color: var(--accent); }
+.more { color: var(--muted); font-size: 13px; text-decoration: none; }
+.more:hover { color: var(--accent); }
+.upcoming { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.upcoming span { margin-right: 6px; color: var(--muted); font-size: 12px; letter-spacing: .2em; }
+.upcoming img { display: block; width: 44px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 2px; opacity: .7; transition: opacity .15s; }
+.upcoming a:hover img { opacity: 1; outline: 2px solid var(--accent); }
+@media (max-width: 700px) {
+  .feature { grid-template-columns: 1fr; padding: 24px 0; }
+  .feature-poster { width: 55%; justify-self: center; }
+  .upcoming span { display: none; }
+}
 
 /* 全站胶片颗粒 */
 body::after { content: ""; position: fixed; inset: -50%; z-index: 3; pointer-events: none; opacity: .07;
