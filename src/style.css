@@ -120,7 +120,7 @@ body::after { content: ""; position: fixed; inset: -50%; z-index: 3; pointer-eve
 .info h2 { margin: 16px 0 4px; font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: .04em; }
 .meta { margin: 0; color: var(--accent); font-size: 14px; }
 .cast { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
-/* 类型标签（链到维基百科的类型条目） */
+/* 类型标签（链到站内的标签页） */
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
 .tags a { display: block; padding: 3px 10px; border-radius: 4px; background: rgba(224, 164, 88, .12); color: var(--accent); font-size: 12px; text-decoration: none; }
 .tags a:hover { background: var(--accent); color: #111; }
@@ -139,3 +139,20 @@ body::after { content: ""; position: fixed; inset: -50%; z-index: 3; pointer-eve
   .pick.left { grid-column: 1; }
   .pick.right { grid-column: 3; }
 }
+
+/* 标签页：顶部切换其他标签，下面是该标签的海报网格 */
+.tag-page { max-width: 1400px; margin: 0 auto; padding: 20px 16px 48px; }
+.tag-page h1 { margin: 12px 0 2px; font-family: var(--serif); font-weight: 600; letter-spacing: .12em; }
+.tag-page .sub a { color: var(--muted); }
+.tag-page .sub a:hover { color: var(--accent); }
+.tag-switch { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+.tag-switch a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; text-decoration: none; }
+.tag-switch small { margin-left: 4px; color: var(--muted); }
+.tag-switch a:hover, .tag-switch a[aria-current] { border-color: var(--accent); color: var(--accent); }
+.tag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 24px 16px; }
+.tag-film { text-decoration: none; }
+.tag-film img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px; background: var(--line); outline: 2px solid transparent; transition: outline-color .15s; }
+.tag-film:hover img { outline-color: var(--accent); }
+.tag-film b { display: block; margin-top: 6px; font-size: 13px; font-weight: 500; line-height: 1.4; }
+.tag-film small { display: block; color: var(--muted); font-size: 11px; }
+@media (max-width: 600px) { .tag-grid { grid-template-columns: repeat(3, 1fr); gap: 16px 10px; } }

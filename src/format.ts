@@ -1,13 +1,12 @@
-import { tagWiki } from './data.ts';
 import type { Film } from './types.ts';
 
 export const esc = (text: string) => text.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 export const filmPath = (film: Film) => `/country/${film.country}/${film.id}`;
+export const tagPath = (tag: string) => `/tag/${encodeURIComponent(tag)}`;
 
-/** 类型标签，每个链到日文维基百科的类型条目 */
+/** 类型标签，每个链到站内该标签的作品一览 */
 export function tagList(film: Film) {
-  return `<ul class="tags">${film.tags.map(tag =>
-    `<li><a href="https://ja.wikipedia.org/wiki/${encodeURIComponent(tagWiki[tag])}" target="_blank" rel="noopener">${esc(tag)}</a></li>`).join('')}</ul>`;
+  return `<ul class="tags">${film.tags.map(tag => `<li><a href="${tagPath(tag)}" data-link>${esc(tag)}</a></li>`).join('')}</ul>`;
 }
 
 /** 维基百科和外部搜索链接 */
